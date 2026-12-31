@@ -1,0 +1,9 @@
+Python 3.10+
+
+This project is a browser-only static application.
+No pip dependencies are required.
+
+Browser requirements:
+- Chrome or Edge 88+
+- Camera permission
+- Internet access for CDN libraries, unless models and libraries are served locally

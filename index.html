@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Face Attendance & Finger Counting Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>AI Face Attendance &amp; Finger Counting Hub</h1>
+        <p>Live Webcam • 128D Face Recognition • Instant Multi-Face &amp; Unknown Detection • Hand &amp; Finger Counting</p>
+      </div>
+      <div class="top-actions">
+        <button class="action-button start" id="start-camera">Start Live Camera</button>
+        <button class="action-button stop" id="stop-camera">Stop Camera</button>
+        <button class="action-button reset" id="reset-today">Reset Today</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid">
+      <article class="kpi-card"><span>Total Students</span><strong id="total-students">0</strong></article>
+      <article class="kpi-card"><span>Present Today</span><strong class="green" id="present-count">0</strong></article>
+      <article class="kpi-card"><span>Absent Today</span><strong class="pink" id="absent-count">0</strong></article>
+      <article class="kpi-card"><span>AI Vision Status</span><strong class="status-text" id="vision-status">Loading AI</strong></article>
+    </section>
+
+    <section class="live-grid">
+      <article class="panel camera-panel">
+        <div class="panel-titlebar">
+          <strong>CAM-01 - Live Face Detection &amp; Finger Counting</strong>
+          <span id="camera-status">Standby</span>
+        </div>
+        <div class="camera-stage" id="camera-stage">
+          <video id="video" playsinline muted></video>
+          <canvas id="face-overlay"></canvas>
+          <canvas id="hand-overlay"></canvas>
+          <div class="camera-placeholder" id="camera-placeholder">
+            <strong>Live Webcam Ready</strong>
+            <span>Click Start Live Camera and allow camera permission in your browser.</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel log-panel">
+        <div class="panel-heading"><strong>Live Recognition Log</strong><span id="event-count">0 events</span></div>
+        <div class="recognition-log" id="recognition-log"></div>
+      </article>
+    </section>
+
+    <section class="lower-grid">
+      <article class="panel register-panel">
+        <h2>Register Student (Add Your Own Data &amp; Photo)</h2>
+        <p>Upload a clear front-facing photo. Only the face is extracted into a unique 128D signature.</p>
+        <div class="student-form">
+          <input id="student-name" type="text" placeholder="Student Full Name">
+          <input id="student-roll" type="text" placeholder="Roll No (e.g. CS-01)">
+          <input id="student-class" type="text" placeholder="Class / Section (e.g. BSCS-A)">
+          <label class="file-field" for="student-photo">
+            <span>Upload Face Photo (JPG / PNG)</span>
+            <input id="student-photo" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <button class="save-button" id="save-student">Save Student &amp; Compute Face Signature</button>
+        </div>
+      </article>
+
+      <article class="panel chart-panel">
+        <h2>Live Attendance Graph (Present vs Absent)</h2>
+        <div class="chart-wrap"><canvas id="attendance-chart"></canvas></div>
+      </article>
+    </section>
+
+    <section class="bottom-grid">
+      <article class="panel students-panel">
+        <div class="panel-heading">
+          <strong>Registered Class Students</strong>
+          <button class="clear-button" id="clear-all">Clear All Data</button>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>PHOTO</th><th>NAME</th><th>ROLL NO</th><th>CLASS</th><th>STATUS</th><th>LAST SEEN</th><th>ACTION</th></tr></thead>
+            <tbody id="students-table"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel chat-panel">
+        <h2>Live AI Assistant Chatbot</h2>
+        <div class="chat-messages" id="chat-messages">
+          <div class="chat-message bot">Hello! I am your live AI assistant. You can ask me about present/absent students, total count, attendance rate, or camera status.</div>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" type="text" placeholder="Ask about attendance, students, or camera...">
+          <button type="submit">Send</button>
+        </form>
+      </article>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script defer src="./models/face-api/face-api.js"></script>
+  <script defer src="./models/mediapipe/hands/hands.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
