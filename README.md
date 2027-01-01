@@ -39,3 +39,25 @@ Camera access is restricted to `localhost` or HTTPS contexts.
 ## Privacy
 
 Face descriptors and attendance records are stored only in the current browser. This project does not upload biometric data.
+
+## 2026 Semester Project Timeline
+
+The project was completed in the following linear phases:
+
+1. **Project Planning** - Defined attendance, face recognition, hand tracking, and finger-counting requirements.
+2. **Interface Design** - Created the responsive browser dashboard and attendance workspace.
+3. **Face Recognition** - Added webcam detection, face registration, 128-dimensional descriptors, Present/Unknown matching, and match percentages.
+4. **Hand Tracking** - Integrated MediaPipe for left-hand and right-hand landmark detection.
+5. **Finger Counting** - Added finger names and numbering for both hands.
+6. **Attendance Management** - Added manual P/A controls, attendance records, daily data, and absence/presence charts.
+7. **Data Storage** - Stored face descriptors and attendance records locally in the browser.
+8. **AI Assistant** - Added a local assistant for attendance and system questions.
+9. **Model Integration** - Included face-api.js and MediaPipe model files for local loading.
+10. **Deployment** - Published the project through GitHub Pages.
+11. **Final Verification** - Verify camera access, model loading, face registration, recognition, hand tracking, attendance saving, and chart updates.
+
+## Permanent Link
+
+Open the deployed project at:
+
+https://warislai.github.io/AI_Face_Attendance_Hub/
